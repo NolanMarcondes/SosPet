@@ -1,0 +1,229 @@
+<div class="auth-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-7">
+        <div class="auth-card">
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <div class="auth-logo">
+              <i class="bi bi-heart-fill text-danger"></i>
+              <h2 class="mb-2">Criar Conta</h2>
+            </div>
+            <p class="text-muted">Junte-se à comunidade SosPet</p>
+          </div>
+
+          <!-- Progress Steps -->
+          <div class="steps-progress mb-4">
+            <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+              <div class="step-circle">1</div>
+              <div class="step-label">Tipo de Conta</div>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 1"></div>
+            <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+              <div class="step-circle">2</div>
+              <div class="step-label">Dados Pessoais</div>
+            </div>
+            <div class="step-line" [class.completed]="currentStep > 2"></div>
+            <div class="step" [class.active]="currentStep >= 3">
+              <div class="step-circle">3</div>
+              <div class="step-label">Endereço</div>
+            </div>
+          </div>
+
+          <!-- Erro -->
+          <div class="alert alert-danger" *ngIf="error">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </div>
+
+          <!-- Formulário -->
+          <div [formGroup]="registerForm">
+            
+            <!-- STEP 1: Escolher Tipo -->
+            <div *ngIf="currentStep === 1">
+              <h5 class="mb-3">Escolha o tipo de conta</h5>
+              <div class="role-selection">
+                <div 
+                  *ngFor="let role of roles" 
+                  class="role-card"
+                  [class.selected]="registerForm.get('role')?.value === role.value"
+                  (click)="registerForm.patchValue({ role: role.value })"
+                >
+                  <i class="bi bi-{{role.icon}} role-icon"></i>
+                  <h6 class="mb-1">{{ role.label }}</h6>
+                  <small class="text-muted">{{ role.description }}</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Dados Pessoais -->
+            <div *ngIf="currentStep === 2">
+              <h5 class="mb-3">Informações Pessoais</h5>
+              
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label">Nome Completo *</label>
+                  <input 
+                    type="text" 
+                    class="form-control"
+                    formControlName="name"
+                    [class.is-invalid]="name?.invalid && name?.touched"
+                  >
+                  <div class="invalid-feedback" *ngIf="name?.invalid && name?.touched">
+                    Nome deve ter no mínimo 3 caracteres
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">E-mail *</label>
+                  <input 
+                    type="email" 
+                    class="form-control"
+                    formControlName="email"
+                    [class.is-invalid]="email?.invalid && email?.touched"
+                  >
+                  <div class="invalid-feedback" *ngIf="email?.invalid && email?.touched">
+                    E-mail inválido
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Telefone *</label>
+                  <input 
+                    type="tel" 
+                    class="form-control"
+                    formControlName="phone"
+                    placeholder="(11) 98765-4321"
+                    [class.is-invalid]="phone?.invalid && phone?.touched"
+                  >
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">CPF/CNPJ *</label>
+                  <input 
+                    type="text" 
+                    class="form-control"
+                    formControlName="cpfCnpj"
+                    [class.is-invalid]="cpfCnpj?.invalid && cpfCnpj?.touched"
+                  >
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Senha *</label>
+                  <input 
+                    type="password" 
+                    class="form-control"
+                    formControlName="password"
+                    [class.is-invalid]="password?.invalid && password?.touched"
+                  >
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Confirmar Senha *</label>
+                  <input 
+                    type="password" 
+                    class="form-control"
+                    formControlName="confirmPassword"
+                    [class.is-invalid]="confirmPassword?.invalid && confirmPassword?.touched"
+                  >
+                  <div class="invalid-feedback" *ngIf="confirmPassword?.errors?.['mismatch']">
+                    As senhas não coincidem
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Endereço -->
+            <div *ngIf="currentStep === 3">
+              <h5 class="mb-3">Endereço</h5>
+              
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label">CEP *</label>
+                  <input 
+                    type="text" 
+                    class="form-control"
+                    formControlName="zipCode"
+                    placeholder="12345-678"
+                  >
+                </div>
+
+                <div class="col-md-8">
+                  <label class="form-label">Rua *</label>
+                  <input type="text" class="form-control" formControlName="street">
+                </div>
+
+                <div class="col-md-3">
+                  <label class="form-label">Número *</label>
+                  <input type="text" class="form-control" formControlName="number">
+                </div>
+
+                <div class="col-md-9">
+                  <label class="form-label">Complemento</label>
+                  <input type="text" class="form-control" formControlName="complement">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Bairro *</label>
+                  <input type="text" class="form-control" formControlName="neighborhood">
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Cidade *</label>
+                  <input type="text" class="form-control" formControlName="city">
+                </div>
+
+                <div class="col-md-2">
+                  <label class="form-label">UF *</label>
+                  <input type="text" class="form-control" formControlName="state" maxlength="2">
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões de Navegação -->
+            <div class="d-flex gap-2 mt-4">
+              <button 
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="previousStep()"
+                *ngIf="currentStep > 1"
+              >
+                <i class="bi bi-arrow-left me-1"></i> Voltar
+              </button>
+
+              <button 
+                type="button"
+                class="btn btn-primary flex-grow-1"
+                (click)="nextStep()"
+                *ngIf="currentStep < totalSteps"
+              >
+                Próximo <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+
+              <button 
+                type="submit"
+                class="btn btn-primary flex-grow-1"
+                (click)="onSubmit()"
+                [disabled]="loading"
+                *ngIf="currentStep === totalSteps"
+              >
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ loading ? 'Criando...' : 'Criar Conta' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Link Login -->
+          <div class="text-center mt-3">
+            <p class="mb-0">
+              Já tem uma conta?
+              <a routerLink="/login" class="text-decoration-none fw-bold">
+                Entrar
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

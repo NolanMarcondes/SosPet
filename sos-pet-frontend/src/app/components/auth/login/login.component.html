@@ -1,0 +1,95 @@
+<div class="auth-container">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="auth-card">
+          <!-- Logo e Título -->
+          <div class="text-center mb-4">
+            <div class="auth-logo">
+              <i class="bi bi-heart-fill text-danger"></i>
+              <h2 class="mb-2">SosPet</h2>
+            </div>
+            <p class="text-muted">Entre para continuar</p>
+          </div>
+
+          <!-- Erro -->
+          <div class="alert alert-danger" *ngIf="error">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </div>
+
+          <!-- Formulário -->
+          <div [formGroup]="loginForm">
+            <div class="mb-3">
+              <label class="form-label">E-mail</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <input 
+                  type="email" 
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="seu@email.com"
+                  [class.is-invalid]="email?.invalid && email?.touched"
+                >
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="email?.invalid && email?.touched">
+                <span *ngIf="email?.errors?.['required']">E-mail é obrigatório</span>
+                <span *ngIf="email?.errors?.['email']">E-mail inválido</span>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Senha</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-lock"></i>
+                </span>
+                <input 
+                  type="password" 
+                  class="form-control"
+                  formControlName="password"
+                  placeholder="••••••••"
+                  [class.is-invalid]="password?.invalid && password?.touched"
+                >
+              </div>
+              <div class="invalid-feedback d-block" *ngIf="password?.invalid && password?.touched">
+                <span *ngIf="password?.errors?.['required']">Senha é obrigatória</span>
+                <span *ngIf="password?.errors?.['minlength']">Senha deve ter no mínimo 6 caracteres</span>
+              </div>
+            </div>
+
+            <button 
+              type="submit"
+              class="btn btn-primary w-100 mb-3"
+              (click)="onSubmit()"
+              [disabled]="loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Entrando...' : 'Entrar' }}
+            </button>
+          </div>
+
+          <!-- Links -->
+          <div class="text-center">
+            <p class="mb-0">
+              Não tem uma conta?
+              <a routerLink="/register" class="text-decoration-none fw-bold">
+                Cadastre-se
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Link para página pública -->
+        <div class="text-center mt-3">
+          <a routerLink="/animals" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i>
+            Ver animais disponíveis
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

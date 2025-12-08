@@ -1,0 +1,149 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="mb-4">
+            <i class="bi bi-megaphone me-2 text-danger"></i>
+            Fazer Denúncia
+          </h2>
+
+          <div class="alert alert-info mb-4">
+            <i class="bi bi-info-circle me-2"></i>
+            Suas informações serão tratadas com confidencialidade.
+            Você pode fazer a denúncia de forma anônima.
+          </div>
+
+          <!-- Success Message -->
+          <div class="alert alert-success" *ngIf="success">
+            <i class="bi bi-check-circle me-2"></i>
+            Denúncia enviada com sucesso! Redirecionando...
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger" *ngIf="error">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </div>
+
+          <div [formGroup]="reportForm" *ngIf="!success">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-bold">Tipo de Denúncia *</label>
+                <select class="form-select" formControlName="reportType">
+                  <option *ngFor="let type of reportTypes" [value]="type">
+                    {{ reportService.getTypeLabel(type) }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Título *</label>
+                <input 
+                  type="text" 
+                  class="form-control"
+                  formControlName="title"
+                  placeholder="Breve resumo da situação"
+                >
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Descrição *</label>
+                <textarea 
+                  class="form-control" 
+                  rows="5"
+                  formControlName="description"
+                  placeholder="Descreva detalhadamente o ocorrido..."
+                ></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Data do Ocorrido *</label>
+                <input 
+                  type="date" 
+                  class="form-control"
+                  formControlName="incidentDate"
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Urgência *</label>
+                <select class="form-select" formControlName="urgency">
+                  <option *ngFor="let urgency of urgencies" [value]="urgency">
+                    {{ reportService.getUrgencyLabel(urgency) }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Localização *</label>
+                <input 
+                  type="text" 
+                  class="form-control"
+                  formControlName="location"
+                  placeholder="Endereço ou ponto de referência"
+                >
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox"
+                    id="anonymous"
+                    formControlName="anonymous"
+                    (change)="onAnonymousChange($any($event.target).checked)"
+                  >
+                  <label class="form-check-label" for="anonymous">
+                    Fazer denúncia anônima
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12" *ngIf="!reportForm.value.anonymous">
+                <hr>
+                <h5 class="mb-3">Informações de Contato (Opcional)</h5>
+              </div>
+
+              <div class="col-md-4" *ngIf="!reportForm.value.anonymous">
+                <label class="form-label">Nome</label>
+                <input type="text" class="form-control" formControlName="contactName">
+              </div>
+
+              <div class="col-md-4" *ngIf="!reportForm.value.anonymous">
+                <label class="form-label">Telefone</label>
+                <input type="tel" class="form-control" formControlName="contactPhone">
+              </div>
+
+              <div class="col-md-4" *ngIf="!reportForm.value.anonymous">
+                <label class="form-label">E-mail</label>
+                <input type="email" class="form-control" formControlName="contactEmail">
+              </div>
+
+              <div class="col-12 mt-4">
+                <div class="d-flex gap-2">
+                  <button 
+                    type="submit"
+                    class="btn btn-danger flex-grow-1"
+                    (click)="onSubmit()"
+                    [disabled]="loading"
+                  >
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    Enviar Denúncia
+                  </button>
+                  <button 
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    (click)="cancel()"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

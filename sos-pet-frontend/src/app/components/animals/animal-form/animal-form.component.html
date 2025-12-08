@@ -1,0 +1,124 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="mb-4">
+            {{ isEditMode ? 'Editar Animal' : 'Cadastrar Novo Animal' }}
+          </h2>
+
+          <div class="alert alert-danger" *ngIf="error">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </div>
+
+          <form [formGroup]="animalForm" (ngSubmit)="onSubmit()">
+            <!-- Foto -->
+            <div class="mb-4">
+              <label class="form-label fw-bold">Foto do Animal</label>
+              <div class="image-preview mb-2" *ngIf="imagePreview">
+                <img [src]="imagePreview" alt="Preview" class="img-thumbnail">
+              </div>
+              <input 
+                type="file" 
+                class="form-control"
+                accept="image/*"
+                (change)="onFileSelected($event)"
+              >
+            </div>
+
+            <!-- Informações Básicas -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Nome *</label>
+                <input type="text" class="form-control" formControlName="name">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Raça *</label>
+                <input type="text" class="form-control" formControlName="breed">
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-bold">Tipo *</label>
+                <select class="form-select" formControlName="type">
+                  <option *ngFor="let type of animalTypes" [value]="type">
+                    {{ type }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-bold">Gênero *</label>
+                <select class="form-select" formControlName="gender">
+                  <option *ngFor="let gender of genders" [value]="gender">
+                    {{ gender === 'MALE' ? 'Macho' : 'Fêmea' }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label fw-bold">Porte *</label>
+                <select class="form-select" formControlName="size">
+                  <option *ngFor="let size of sizes" [value]="size">
+                    {{ size }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Idade (anos) *</label>
+                <input type="number" class="form-control" formControlName="age">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold">Peso (kg) *</label>
+                <input type="number" class="form-control" formControlName="weight" step="0.1">
+              </div>
+              <div class="col-12">
+              <label class="form-label fw-bold">Cor *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                formControlName="color" 
+                placeholder="Ex: Preto, Branco, Caramelo, Marrom"
+              >
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Localização *</label>
+                <input type="text" class="form-control" formControlName="location" placeholder="Cidade, Estado">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Descrição *</label>
+                <textarea class="form-control" rows="4" formControlName="description"></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">Informações de Saúde</label>
+                <textarea class="form-control" rows="3" formControlName="healthInfo"></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-bold">História de Resgate</label>
+                <textarea class="form-control" rows="3" formControlName="rescueHistory"></textarea>
+              </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-primary flex-grow-1" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isEditMode ? 'Atualizar' : 'Cadastrar' }}
+              </button>
+              <button type="button" class="btn btn-outline-secondary" (click)="cancel()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="container py-4">
+  <h2 class="mb-4">Minhas Candidaturas</h2>
+
+  <!-- Loading -->
+  <div class="text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <!-- Error -->
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <!-- Applications List -->
+  <div *ngIf="!loading && !error">
+    <app-application-card 
+      *ngFor="let application of applications"
+      [application]="application"
+      (onView)="viewAnimal(application.animalId)"
+    ></app-application-card>
+  </div>
+
+  <!-- Empty State -->
+  <div class="text-center py-5" *ngIf="!loading && !error && applications.length === 0">
+    <i class="bi bi-inbox display-1 text-muted"></i>
+    <h3 class="mt-3">Nenhuma candidatura ainda</h3>
+    <a routerLink="/animals" class="btn btn-primary mt-3">
+      Ver Animais Disponíveis
+    </a>
+  </div>
+</div>

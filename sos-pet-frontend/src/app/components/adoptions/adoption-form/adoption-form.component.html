@@ -1,0 +1,289 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="mb-4">Candidatura para Adoção</h2>
+
+          <div class="alert alert-info mb-4" *ngIf="animal">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Animal:</strong> {{ animal.name }} - {{ animal.breed }}
+          </div>
+
+          <div class="alert alert-danger" *ngIf="error" style="white-space: pre-line;">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ error }}
+          </div>
+
+          <div class="alert alert-warning" *ngIf="loading">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Enviando candidatura...
+          </div>
+
+          <form [formGroup]="adoptionForm" (ngSubmit)="onSubmit()">
+            
+            <!-- Informações Pessoais -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person me-2"></i>Informações Pessoais</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Idade *</label>
+                    <input type="number" class="form-control" formControlName="age" min="18" max="120">
+                    <small class="text-muted">Você deve ter no mínimo 18 anos</small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Ocupação *</label>
+                    <input type="text" class="form-control" formControlName="occupation" placeholder="Ex: Engenheiro, Professor, etc.">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informações de Moradia -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-house me-2"></i>Informações de Moradia</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Tipo de Residência *</label>
+                    <select class="form-select" formControlName="residenceType">
+                      <option value="CASA">Casa</option>
+                      <option value="APARTAMENTO">Apartamento</option>
+                      <option value="CHACARA">Chácara</option>
+                      <option value="OUTRO">Outro</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Quantas pessoas moram na casa? *</label>
+                    <input type="number" class="form-control" formControlName="householdSize" min="1" max="50">
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-check mt-4">
+                      <input class="form-check-input" type="checkbox" formControlName="ownsResidence" id="ownsResidence">
+                      <label class="form-check-label" for="ownsResidence">
+                        É proprietário da residência?
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-check mt-4">
+                      <input class="form-check-input" type="checkbox" formControlName="hasYard" id="hasYard">
+                      <label class="form-check-label" for="hasYard">
+                        Possui quintal?
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="form-check mt-4">
+                      <input class="form-check-input" type="checkbox" formControlName="hasFence" id="hasFence">
+                      <label class="form-check-label" for="hasFence">
+                        Possui cerca/muro?
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Experiência com Animais -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-heart me-2"></i>Experiência com Animais</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="hasPetExperience" id="hasPetExperience">
+                      <label class="form-check-label" for="hasPetExperience">
+                        Já teve/tem experiência com animais de estimação?
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12" *ngIf="adoptionForm.get('hasPetExperience')?.value">
+                    <label class="form-label">Descreva sua experiência *</label>
+                    <textarea class="form-control" rows="3" formControlName="petExperienceDetails" 
+                              placeholder="Conte sobre sua experiência com pets..."></textarea>
+                    <small class="text-muted">Mínimo 20 caracteres</small>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="hasOtherPets" id="hasOtherPets">
+                      <label class="form-check-label" for="hasOtherPets">
+                        Possui outros animais atualmente?
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12" *ngIf="adoptionForm.get('hasOtherPets')?.value">
+                    <label class="form-label">Descreva seus outros pets *</label>
+                    <textarea class="form-control" rows="3" formControlName="otherPetsDetails" 
+                              placeholder="Quais animais você já tem? Raça, idade, temperamento..."></textarea>
+                    <small class="text-muted">Mínimo 20 caracteres</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informações Familiares -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-people me-2"></i>Informações Familiares</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="hasChildren" id="hasChildren">
+                      <label class="form-check-label" for="hasChildren">
+                        Tem crianças em casa?
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6" *ngIf="adoptionForm.get('hasChildren')?.value">
+                    <label class="form-label">Idades das crianças *</label>
+                    <input type="text" class="form-control" formControlName="childrenAges" 
+                           placeholder="Ex: 5, 8, 12 anos">
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="hasFinancialConditions" id="hasFinancialConditions">
+                      <label class="form-check-label" for="hasFinancialConditions">
+                        Tenho condições financeiras para cuidar do animal (alimentação, veterinário, etc.)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sobre a Adoção -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-clipboard-heart me-2"></i>Sobre a Adoção</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Por que você deseja adotar este animal? *</label>
+                    <textarea class="form-control" rows="4" formControlName="adoptionReason" 
+                              placeholder="Conte-nos seus motivos para adotar..."></textarea>
+                    <small class="text-muted">Mínimo 50 caracteres</small>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label">Como você pretende cuidar do animal? *</label>
+                    <textarea class="form-control" rows="4" formControlName="carePlan" 
+                              placeholder="Descreva como será a rotina, alimentação, exercícios, cuidados veterinários..."></textarea>
+                    <small class="text-muted">Mínimo 50 caracteres</small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Horas disponíveis por dia para o animal? *</label>
+                    <input type="number" class="form-control" formControlName="availableTimePerDay" 
+                           min="1" max="24" placeholder="Ex: 4">
+                    <small class="text-muted">Entre 1 e 24 horas</small>
+                  </div>
+
+                  <div class="col-md-6">
+                    <div class="form-check mt-4">
+                      <input class="form-check-input" type="checkbox" formControlName="travelFrequently" id="travelFrequently">
+                      <label class="form-check-label" for="travelFrequently">
+                        Viajo com frequência
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12" *ngIf="adoptionForm.get('travelFrequently')?.value">
+                    <label class="form-label">Qual será o plano para o animal durante suas viagens? *</label>
+                    <textarea class="form-control" rows="3" formControlName="travelPlan" 
+                              placeholder="Quem cuidará do animal? Hotel? Creche?"></textarea>
+                    <small class="text-muted">Mínimo 20 caracteres</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Termos e Concordâncias -->
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>Termos e Condições</h5>
+              </div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="agreesWithHomeVisit" id="agreesWithHomeVisit">
+                      <label class="form-check-label" for="agreesWithHomeVisit">
+                        Concordo em receber uma visita domiciliar antes da adoção *
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="agreesWithFollowUp" id="agreesWithFollowUp">
+                      <label class="form-check-label" for="agreesWithFollowUp">
+                        Concordo em manter contato e permitir acompanhamento pós-adoção *
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" formControlName="agreesWithTerms" id="agreesWithTerms">
+                      <label class="form-check-label" for="agreesWithTerms">
+                        <strong>Li e concordo com todos os termos e condições de adoção responsável *</strong>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Observações Adicionais -->
+            <div class="card mb-4">
+              <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-chat-left-text me-2"></i>Observações Adicionais (Opcional)</h5>
+              </div>
+              <div class="card-body">
+                <textarea class="form-control" rows="3" formControlName="additionalNotes" 
+                          placeholder="Alguma informação adicional que gostaria de compartilhar?"></textarea>
+              </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary btn-lg flex-grow-1" [disabled]="loading || adoptionForm.invalid">
+                <i class="bi bi-send me-2"></i>
+                {{ loading ? 'Enviando...' : 'Enviar Candidatura' }}
+              </button>
+              <button type="button" class="btn btn-outline-secondary btn-lg" (click)="cancel()" [disabled]="loading">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar
+              </button>
+            </div>
+
+            <div class="alert alert-info mt-3">
+              <small><i class="bi bi-info-circle me-2"></i>Campos marcados com * são obrigatórios</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

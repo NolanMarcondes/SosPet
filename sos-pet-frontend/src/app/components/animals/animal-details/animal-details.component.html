@@ -1,0 +1,171 @@
+<div class="container py-4">
+  <!-- Back Button -->
+  <button class="btn btn-outline-secondary mb-4" (click)="goBack()">
+    <i class="bi bi-arrow-left me-2"></i>
+    Voltar
+  </button>
+
+  <!-- Loading -->
+  <div class="text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+    <p class="mt-3">Carregando...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="alert alert-danger" *ngIf="error">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- Animal Details -->
+  <div class="row" *ngIf="animal && !loading && !error">
+    <div class="col-lg-6 mb-4">
+      <div class="animal-image-container">
+        <img 
+          [src]="animal.photoUrl || 'assets/images/default-pet.jpg'" 
+          [alt]="animal.name"
+          class="img-fluid rounded shadow"
+        >
+        <span 
+          class="status-badge badge bg-{{animalService.getStatusColor(animal.adoptionStatus)}}"
+        >
+          {{ animalService.getStatusLabel(animal.adoptionStatus) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+              <h1 class="display-5 fw-bold mb-2">{{ animal.name }}</h1>
+              <p class="text-muted fs-5 mb-0">{{ animal.breed }}</p>
+            </div>
+            <button class="btn-favorite">
+              <i class="bi bi-heart"></i>
+            </button>
+          </div>
+
+          <!-- Quick Info -->
+          <div class="quick-info mb-4">
+            <div class="info-item">
+              <i class="bi bi-tag"></i>
+              <span>{{ animalService.getAnimalTypeLabel(animal.type) }}</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-rulers"></i>
+              <span>{{ animalService.getSizeLabel(animal.size) }}</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-calendar"></i>
+              <span>{{ animal.approximateAge }} anos</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>{{ animal.location }}</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-4">
+            <h5 class="fw-bold mb-3">Sobre {{ animal.name }}</h5>
+            <p class="text-muted">{{ animal.description }}</p>
+          </div>
+
+          <!-- Details Grid -->
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="detail-card">
+                <small class="text-muted">Peso</small>
+                <strong class="d-block">{{ animal.weight }} kg</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="detail-card">
+                <small class="text-muted">Gênero</small>
+                <strong class="d-block">
+                  {{ animal.gender === 'MALE' ? 'Macho' : 'Fêmea' }}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health Info -->
+          <div class="mb-4" *ngIf="animal.healthInfo">
+            <h6 class="fw-bold mb-2">Informações de Saúde</h6>
+            <p class="text-muted small">{{ animal.healthInfo }}</p>
+          </div>
+
+          <!-- Rescue History -->
+          <div class="mb-4" *ngIf="animal.rescueHistory">
+            <h6 class="fw-bold mb-2">História de Resgate</h6>
+            <p class="text-muted small">{{ animal.rescueHistory }}</p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex gap-2 flex-wrap">
+            <button 
+              *ngIf="canAdopt()"
+              class="btn btn-primary btn-lg flex-grow-1"
+              (click)="applyForAdoption()"
+            >
+              <i class="bi bi-heart-fill me-2"></i>
+              Quero Adotar!
+            </button>
+
+            <button 
+              *ngIf="!authService.isAuthenticated()"
+              class="btn btn-primary btn-lg flex-grow-1"
+              routerLink="/login"
+            >
+              <i class="bi bi-heart-fill me-2"></i>
+              Fazer Login para Adotar
+            </button>
+
+            <button 
+              *ngIf="canEdit()"
+              class="btn btn-outline-secondary"
+              (click)="editAnimal()"
+            >
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button 
+              *ngIf="canEdit()"
+              class="btn btn-outline-danger"
+              (click)="confirmDelete()"
+            >
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade show d-block" *ngIf="showDeleteModal" tabindex="-1" style="background: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirmar Exclusão</h5>
+          <button type="button" class="btn-close" (click)="cancelDelete()"></button>
+        </div>
+        <div class="modal-body">
+          <p>Tem certeza que deseja excluir <strong>{{ animal?.name }}</strong>?</p>
+          <p class="text-muted mb-0">Esta ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cancelDelete()">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-danger" (click)="deleteAnimal()">
+            Excluir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

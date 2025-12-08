@@ -1,0 +1,278 @@
+<div class="container py-4">
+  <h2 class="mb-4">
+    <i class="bi bi-clipboard-check me-2"></i>
+    Gerenciar Candidaturas
+  </h2>
+
+  <!-- Loading -->
+  <div class="text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+    <p class="mt-3">Carregando candidaturas...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="alert alert-danger" *ngIf="error">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- Lista de Candidaturas -->
+  <div *ngIf="!loading && !error">
+    <div class="alert alert-info" *ngIf="applications.length === 0">
+      <i class="bi bi-info-circle me-2"></i>
+      Nenhuma candidatura encontrada.
+    </div>
+
+    <app-application-card 
+      *ngFor="let application of applications"
+      [application]="application"
+      (onView)="viewApplication(application)"
+    ></app-application-card>
+  </div>
+</div>
+
+<!-- Modal de Detalhes da Candidatura -->
+<div class="modal fade show d-block" *ngIf="selectedApplication" 
+     tabindex="-1" style="background: rgba(0,0,0,0.5);" (click)="closeModal()">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      
+      <!-- Header -->
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-file-text me-2"></i>
+          Detalhes da Candidatura
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <div class="row g-4">
+          
+          <!-- Informações do Animal -->
+          <div class="col-12">
+            <div class="card border-primary">
+              <div class="card-header bg-primary text-white">
+                <h6 class="mb-0"><i class="bi bi-heart me-2"></i>Animal</h6>
+              </div>
+              <div class="card-body">
+                <div class="row align-items-center">
+                  <div class="col-md-3" *ngIf="selectedApplication.animal?.photoUrl">
+                    <img [src]="selectedApplication.animal.photoUrl" 
+                         class="img-fluid rounded" 
+                         [alt]="selectedApplication.animal.name">
+                  </div>
+                  <div class="col-md-9">
+                    <h5>{{ selectedApplication.animal?.name }}</h5>
+                    <p class="mb-1"><strong>Raça:</strong> {{ selectedApplication.animal?.breed }}</p>
+                    <p class="mb-0"><strong>Tipo:</strong> {{ selectedApplication.animal?.type }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informações do Candidato -->
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header bg-info text-white">
+                <h6 class="mb-0"><i class="bi bi-person me-2"></i>Candidato</h6>
+              </div>
+              <div class="card-body">
+                <p><strong>Nome:</strong> {{ selectedApplication.applicant?.fullName }}</p>
+                <p><strong>Email:</strong> {{ selectedApplication.applicant?.email }}</p>
+                <p><strong>Telefone:</strong> {{ selectedApplication.applicant?.phone }}</p>
+                <p><strong>Idade:</strong> {{ selectedApplication.age }} anos</p>
+                <p class="mb-0"><strong>Ocupação:</strong> {{ selectedApplication.occupation }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informações de Moradia -->
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="bi bi-house me-2"></i>Moradia</h6>
+              </div>
+              <div class="card-body">
+                <p><strong>Tipo:</strong> {{ selectedApplication.residenceType }}</p>
+                <p><strong>Proprietário:</strong> {{ selectedApplication.ownsResidence ? 'Sim' : 'Não' }}</p>
+                <p><strong>Tem quintal:</strong> {{ selectedApplication.hasYard ? 'Sim' : 'Não' }}</p>
+                <p><strong>Tem cerca:</strong> {{ selectedApplication.hasFence ? 'Sim' : 'Não' }}</p>
+                <p class="mb-0"><strong>Pessoas na casa:</strong> {{ selectedApplication.householdSize }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experiência -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-warning">
+                <h6 class="mb-0"><i class="bi bi-star me-2"></i>Experiência com Animais</h6>
+              </div>
+              <div class="card-body">
+                <p><strong>Tem experiência:</strong> {{ selectedApplication.hasPetExperience ? 'Sim' : 'Não' }}</p>
+                <p *ngIf="selectedApplication.petExperienceDetails">
+                  <strong>Detalhes:</strong><br>
+                  {{ selectedApplication.petExperienceDetails }}
+                </p>
+                <p><strong>Tem outros pets:</strong> {{ selectedApplication.hasOtherPets ? 'Sim' : 'Não' }}</p>
+                <p *ngIf="selectedApplication.otherPetsDetails" class="mb-0">
+                  <strong>Detalhes:</strong><br>
+                  {{ selectedApplication.otherPetsDetails }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Motivo da Adoção -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-secondary text-white">
+                <h6 class="mb-0"><i class="bi bi-chat-heart me-2"></i>Motivo da Adoção</h6>
+              </div>
+              <div class="card-body">
+                <p>{{ selectedApplication.adoptionReason }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plano de Cuidados -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header bg-secondary text-white">
+                <h6 class="mb-0"><i class="bi bi-clipboard-heart me-2"></i>Plano de Cuidados</h6>
+              </div>
+              <div class="card-body">
+                <p>{{ selectedApplication.carePlan }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disponibilidade -->
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-clock me-2"></i>Disponibilidade</h6>
+              </div>
+              <div class="card-body">
+                <p><strong>Horas por dia:</strong> {{ selectedApplication.availableTimePerDay }}h</p>
+                <p><strong>Viaja frequentemente:</strong> {{ selectedApplication.travelFrequently ? 'Sim' : 'Não' }}</p>
+                <p *ngIf="selectedApplication.travelPlan" class="mb-0">
+                  <strong>Plano para viagens:</strong><br>
+                  {{ selectedApplication.travelPlan }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concordâncias -->
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-check-circle me-2"></i>Concordâncias</h6>
+              </div>
+              <div class="card-body">
+                <p>
+                  <i class="bi" [ngClass]="selectedApplication.agreesWithHomeVisit ? 'bi-check-circle-fill text-success' : 'bi-x-circle-fill text-danger'"></i>
+                  Visita domiciliar
+                </p>
+                <p>
+                  <i class="bi" [ngClass]="selectedApplication.agreesWithFollowUp ? 'bi-check-circle-fill text-success' : 'bi-x-circle-fill text-danger'"></i>
+                  Acompanhamento pós-adoção
+                </p>
+                <p class="mb-0">
+                  <i class="bi" [ngClass]="selectedApplication.agreesWithTerms ? 'bi-check-circle-fill text-success' : 'bi-x-circle-fill text-danger'"></i>
+                  Termos e condições
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Observações Adicionais -->
+          <div class="col-12" *ngIf="selectedApplication.additionalNotes">
+            <div class="card">
+              <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-chat-left-text me-2"></i>Observações Adicionais</h6>
+              </div>
+              <div class="card-body">
+                <p class="mb-0">{{ selectedApplication.additionalNotes }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Atual -->
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>Status da Candidatura</h6>
+              </div>
+              <div class="card-body">
+                <span class="badge bg-{{ adoptionService.getStatusColor(selectedApplication.status) }} fs-6">
+                  <i class="bi bi-{{ adoptionService.getStatusIcon(selectedApplication.status) }} me-2"></i>
+                  {{ adoptionService.getStatusLabel(selectedApplication.status) }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Avaliação -->
+          <div class="col-12">
+            <div class="card border-primary">
+              <div class="card-header bg-primary text-white">
+                <h6 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Avaliação</h6>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label">Comentários da Avaliação (opcional)</label>
+                  <textarea class="form-control" rows="4" 
+                            [(ngModel)]="evaluationComments"
+                            placeholder="Adicione comentários sobre sua decisão..."></textarea>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                  <button class="btn btn-success" 
+                          (click)="evaluateApplication('APPROVED')"
+                          [disabled]="selectedApplication.status === 'APPROVED'">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Aprovar
+                  </button>
+
+                  <button class="btn btn-danger" 
+                          (click)="evaluateApplication('REJECTED')"
+                          [disabled]="selectedApplication.status === 'REJECTED'">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Rejeitar
+                  </button>
+
+                  <button class="btn btn-warning" 
+                          (click)="evaluateApplication('UNDER_REVIEW')"
+                          [disabled]="selectedApplication.status === 'UNDER_REVIEW'">
+                    <i class="bi bi-hourglass-split me-2"></i>
+                    Em Análise
+                  </button>
+                </div>
+
+                <div class="mt-3" *ngIf="selectedApplication.evaluationNotes">
+                  <p class="mb-1"><strong>Avaliação anterior:</strong></p>
+                  <p class="text-muted mb-0">{{ selectedApplication.evaluationNotes }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
+          <i class="bi bi-x-circle me-2"></i>
+          Fechar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

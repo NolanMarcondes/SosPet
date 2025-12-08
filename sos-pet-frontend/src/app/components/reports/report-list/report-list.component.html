@@ -1,0 +1,23 @@
+<div class="container py-4">
+  <h2 class="mb-4">Denúncias</h2>
+
+  <div class="text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+
+  <div class="row g-4" *ngIf="!loading && !error">
+    <div class="col-md-6" *ngFor="let report of reports">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ report.title }}</h5>
+          <p class="card-text">{{ report.description }}</p>
+          <span class="badge bg-{{reportService.getUrgencyColor(report.urgency)}}">
+            {{ reportService.getUrgencyLabel(report.urgency) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

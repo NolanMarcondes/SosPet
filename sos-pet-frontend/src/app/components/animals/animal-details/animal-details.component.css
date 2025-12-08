@@ -1,0 +1,77 @@
+.animal-image-container {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.animal-image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.status-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.btn-favorite {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #e53e3e;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-favorite:hover {
+  transform: scale(1.2);
+}
+
+.quick-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #f7fafc;
+  border-radius: 0.5rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.info-item i {
+  color: #667eea;
+  font-size: 1.2rem;
+}
+
+.detail-card {
+  padding: 1rem;
+  background-color: #f7fafc;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.detail-card small {
+  font-size: 0.75rem;
+}
+
+.detail-card strong {
+  font-size: 1.1rem;
+  color: #2d3748;
+}
+
+@media (max-width: 991px) {
+  .display-5 {
+    font-size: 2rem;
+  }
+}

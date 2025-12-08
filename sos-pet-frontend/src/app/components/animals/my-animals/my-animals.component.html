@@ -1,0 +1,50 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Meus Animais</h2>
+    <button class="btn btn-primary" (click)="addNewAnimal()">
+      <i class="bi bi-plus-circle me-2"></i>
+      Adicionar Animal
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+    <p class="mt-3">Carregando...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="alert alert-danger" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- Grid de Animais -->
+  <div class="row g-4" *ngIf="!loading && !error">
+    <div class="col-md-6 col-lg-4" *ngFor="let animal of animals">
+      <div class="card h-100">
+        <img [src]="animal.photoUrl || 'assets/images/default-pet.jpg'" class="card-img-top" [alt]="animal.name">
+        <div class="card-body">
+          <h5 class="card-title">{{ animal.name }}</h5>
+          <p class="card-text">{{ animal.breed }}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-primary" (click)="viewDetails(animal)">
+              Ver Detalhes
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" (click)="editAnimal(animal)">
+              Editar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="text-center py-5" *ngIf="!loading && !error && animals.length === 0">
+    <i class="bi bi-inbox display-1 text-muted"></i>
+    <h3 class="mt-3">Nenhum animal cadastrado</h3>
+    <button class="btn btn-primary mt-3" (click)="addNewAnimal()">
+      Cadastrar Primeiro Animal
+    </button>
+  </div>
+</div>
