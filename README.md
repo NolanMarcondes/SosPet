@@ -2,7 +2,9 @@
 
 A web app for animal protection. Shelters and protectors list animals for adoption, people apply to adopt them, and anyone can report a lost, found or mistreated animal.
 
-<!-- Screenshots: add images of the app here, for example ![Animal list](docs/animals.png) and ![Dashboard](docs/dashboard.png) -->
+| Animals available for adoption | Reporting an animal |
+| --- | --- |
+| ![Animal list](docs/animals.png) | ![Report form](docs/report.png) |
 
 ## Features
 
